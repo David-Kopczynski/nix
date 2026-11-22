@@ -7,6 +7,7 @@
     connection.id = "Home VPN";
     connection.type = "wireguard";
     connection."interface-name" = "wg0";
+    connection."autoconnect" = false;
 
     # Basics
     "wireguard"."private-key" = "$PRIVATE_KEY";
