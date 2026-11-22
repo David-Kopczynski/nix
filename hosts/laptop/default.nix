@@ -30,12 +30,11 @@
   boot.initrd.kernelModules = [ "dm-snapshot" ];
   boot.kernelModules = [ "kvm-intel" ];
 
-  # Encryption with Yubikey
+  # Encryption
   boot.initrd.luks.devices."crypted" = {
 
     allowDiscards = config.services.fstrim.enable;
     bypassWorkqueues = config.services.fstrim.enable;
-    crypttabExtraOpts = [ "fido2-device=auto" ];
     device = "/dev/disk/by-partlabel/disk-system-crypted";
   };
 
